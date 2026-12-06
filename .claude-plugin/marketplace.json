@@ -1,0 +1,12 @@
+{
+  "name": "velutinous",
+  "description": "Luca's Claude Code plugins. commitcraft writes Conventional Commit messages and PR descriptions from your diff.",
+  "owner": { "name": "Luca" },
+  "plugins": [
+    {
+      "name": "commitcraft",
+      "source": "./",
+      "description": "Turn the staged git diff into an accurate Conventional Commit message and PR description."
+    }
+  ]
+}

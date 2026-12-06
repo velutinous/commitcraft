@@ -1,0 +1,15 @@
+{
+  "name": "@velutinous/commitcraft",
+  "version": "0.1.0",
+  "description": "Conventional Commit messages and PR descriptions from your git diff — a Claude Code skill.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Luca",
+  "homepage": "https://github.com/velutinous/commitcraft",
+  "repository": { "type": "git", "url": "https://github.com/velutinous/commitcraft.git" },
+  "bin": { "commitcraft": "scripts/commitcraft.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["claude-code", "skill", "git", "commit", "conventional-commits"],
+  "files": ["lib", "scripts", "skills", "commands", ".claude-plugin"]
+}

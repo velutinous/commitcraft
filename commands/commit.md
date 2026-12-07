@@ -1,11 +1,12 @@
 ---
 description: Draft a Conventional Commit message from the staged diff (does not commit)
 argument-hint: "[--all]"
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/commitcraft.mjs" *)
 ---
 
 Analyze the staged changes and draft a Conventional Commit message.
 
-!`node "${CLAUDE_PLUGIN_ROOT}/scripts/commitcraft.mjs" $ARGUMENTS`
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/commitcraft.mjs" --exit-zero $ARGUMENTS`
 
 Using the signals above **and** the actual diff (`git diff --cached`), write a
 Conventional Commit message as `type(scope): description` — correcting the

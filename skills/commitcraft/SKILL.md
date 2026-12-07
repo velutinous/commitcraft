@@ -1,6 +1,7 @@
 ---
 name: commitcraft
 description: Use when writing a git commit message or a pull-request description. Turns the staged diff into an accurate Conventional Commit (type, scope, breaking-change flag) and a PR body grounded in what actually changed.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/commitcraft.mjs" *)
 ---
 
 # commitcraft

@@ -15,6 +15,17 @@ import { parseDiff } from "../lib/parse.js";
 import { analyze } from "../lib/classify.js";
 import { header } from "../lib/format.js";
 
+// --exit-zero: print the same report but always exit 0. The slash command
+// passes it, because Claude Code throws away the output of a command that
+// exits non-zero, and a report of problems is exactly what Claude should see.
+const EXIT_ZERO = process.argv.includes("--exit-zero");
+if (EXIT_ZERO) {
+  process.argv = process.argv.filter((arg) => arg !== "--exit-zero");
+  // Keep the whole report, error messages included, on stdout.
+  process.stderr.write = process.stdout.write.bind(process.stdout);
+}
+const exit = (code) => process.exit(EXIT_ZERO ? 0 : code);
+
 function git(args) {
   const res = spawnSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   if (res.status !== 0) {
@@ -36,6 +47,7 @@ function usage() {
       "  --all        include unstaged working-tree changes",
       "  --range A..B analyze the diff of a commit range",
       "  --json       machine-readable output",
+      "  --exit-zero  report problems but always exit 0",
       "",
     ].join("\n"),
   );
@@ -55,7 +67,7 @@ function getDiff(argv) {
 const argv = process.argv.slice(2);
 if (argv.includes("-h") || argv.includes("--help")) {
   usage();
-  process.exit(0);
+  exit(0);
 }
 
 let diffText;
@@ -63,7 +75,7 @@ try {
   diffText = getDiff(argv);
 } catch (e) {
   process.stderr.write(`commitcraft: ${e.message}\n`);
-  process.exit(1);
+  exit(1);
 }
 
 const files = parseDiff(diffText);
@@ -81,7 +93,7 @@ if (files.length === 0) {
       ? JSON.stringify({ files: [], note: "No changes found. Stage files with `git add` first." }, null, 2) + "\n"
       : "No changes found. Stage files with `git add`, or pass --all.\n",
   );
-  process.exit(0);
+  exit(0);
 }
 
 if (argv.includes("--json")) {
@@ -105,7 +117,7 @@ if (argv.includes("--json")) {
       2,
     ) + "\n",
   );
-  process.exit(0);
+  exit(0);
 }
 
 // Human preview.

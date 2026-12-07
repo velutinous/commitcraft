@@ -20,11 +20,13 @@ Subject template: feat(auth): <summary of the change>
 ## Install
 
 ```
-/plugin marketplace add velutinous/commitcraft
+/plugin marketplace add velutinous/claude-plugins
 /plugin install commitcraft@velutinous
 ```
 
-Then just ask Claude to "write a commit message", or run `/commit`.
+The first line adds [one marketplace](https://github.com/velutinous/claude-plugins) that holds all of my Claude Code plugins; you only need it once.
+
+Then just ask Claude to "write a commit message", or run `/commitcraft:commit`.
 
 ## How it works
 
@@ -37,22 +39,24 @@ The skill runs a tiny, zero-dependency helper that parses the diff and reports:
 
 Claude combines those facts with the actual diff to write the message. The helper **never commits, pushes, or writes files** — it only reads.
 
-## The `/commit` command
+## The `/commitcraft:commit` command
 
 ```
-/commit            # draft a message from the staged diff
-/commit --all      # include unstaged changes
+/commitcraft:commit            # draft a message from the staged diff
+/commitcraft:commit --all      # include unstaged changes
 ```
+
+A plugin's command carries the plugin's name as a prefix; typing `/commit` finds it in the menu.
 
 ## CLI
 
-The helper is useful on its own:
+The helper is useful on its own, and runs from a shell with nothing to install:
 
 ```
-commitcraft              # analyze staged changes
-commitcraft --all        # include the working tree
-commitcraft --range A..B # analyze a commit range (for a PR body)
-commitcraft --json       # machine-readable output
+npx -y github:velutinous/commitcraft              # analyze staged changes
+npx -y github:velutinous/commitcraft --all        # include the working tree
+npx -y github:velutinous/commitcraft --range A..B # analyze a commit range (for a PR body)
+npx -y github:velutinous/commitcraft --json       # machine-readable output
 ```
 
 ## What it is not

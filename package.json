@@ -1,6 +1,6 @@
 {
   "name": "@velutinous/commitcraft",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Conventional Commit messages and PR descriptions from your git diff — a Claude Code skill.",
   "type": "module",
   "license": "MIT",
